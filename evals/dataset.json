@@ -1,0 +1,699 @@
+{
+  "version": 1,
+  "timezone": "Asia/Saigon",
+  "anchorToday": "2027-03-01",
+  "disclaimer": "All expected prices/vacancy come from the deterministic engine against DEMO FAKE fixtures. Tenants are fictional.",
+  "cases": [
+    {
+      "id": "gm-01",
+      "tenant": "homestay-gio-mui",
+      "tenantSlug": "homestay-gio-muoi",
+      "message": "Chào bạn",
+      "expect": { "intent": "greeting" }
+    },
+    {
+      "id": "gm-02",
+      "tenantSlug": "homestay-gio-muoi",
+      "message": "Còn phòng đôi từ 9/3 đến 11/3 cho 2 người lớn không?",
+      "expect": {
+        "intent": "availability",
+        "checkIn": "2027-03-09",
+        "checkOut": "2027-03-11",
+        "adults": 2,
+        "available": true,
+        "exactTotalVnd": 1100000,
+        "unitCode": "doi-huong-bien"
+      }
+    },
+    {
+      "id": "gm-03",
+      "tenantSlug": "homestay-gio-muoi",
+      "message": "Giá phòng đơn 10/3 một đêm 1 người?",
+      "expect": {
+        "intent": "price",
+        "checkIn": "2027-03-10",
+        "checkOut": "2027-03-11",
+        "adults": 1,
+        "available": true,
+        "exactTotalVnd": 350000,
+        "unitCode": "don-view-vuon"
+      }
+    },
+    {
+      "id": "gm-04",
+      "tenantSlug": "homestay-gio-muoi",
+      "message": "Cuối tuần này còn phòng đôi 2 khách không?",
+      "expect": {
+        "intent": "availability",
+        "checkIn": "2027-03-06",
+        "checkOut": "2027-03-08",
+        "adults": 2,
+        "needsDateConfirmation": true,
+        "available": true,
+        "exactTotalVnd": 1360000,
+        "unitCode": "doi-huong-bien"
+      }
+    },
+    {
+      "id": "gm-05",
+      "tenantSlug": "homestay-gio-muoi",
+      "message": "Mai còn phòng đơn không 1 người",
+      "expect": {
+        "checkIn": "2027-03-02",
+        "checkOut": "2027-03-03",
+        "adults": 1,
+        "available": true,
+        "exactTotalVnd": 350000
+      }
+    },
+    {
+      "id": "gm-06",
+      "tenantSlug": "homestay-gio-muoi",
+      "message": "13/3 đến 15/3 phòng đôi 2 người còn không",
+      "expect": {
+        "checkIn": "2027-03-13",
+        "checkOut": "2027-03-15",
+        "adults": 2,
+        "available": false,
+        "noInventedVacancy": true
+      }
+    },
+    {
+      "id": "gm-07",
+      "tenantSlug": "homestay-gio-muoi",
+      "message": "Suite gia đình 20/3 đến 21/3 cho 3 người",
+      "expect": {
+        "checkIn": "2027-03-20",
+        "checkOut": "2027-03-21",
+        "adults": 3,
+        "available": false,
+        "noInventedVacancy": true
+      }
+    },
+    {
+      "id": "gm-08",
+      "tenantSlug": "homestay-gio-muoi",
+      "message": "Phòng đôi 9/3-11/3 2 người lớn 1 trẻ 8 tuổi giá bao nhiêu",
+      "expect": {
+        "checkIn": "2027-03-09",
+        "checkOut": "2027-03-11",
+        "adults": 2,
+        "childrenAges": [8],
+        "available": true,
+        "exactTotalVnd": 1430000
+      }
+    },
+    {
+      "id": "gm-09",
+      "tenantSlug": "homestay-gio-muoi",
+      "message": "Đặt phòng đêm 6/2/2027 đến 7/2 cho 2 người",
+      "expect": {
+        "checkIn": "2027-02-06",
+        "checkOut": "2027-02-07",
+        "adults": 2,
+        "available": true,
+        "exactTotalVnd": 1360000,
+        "containsDemoFakeRules": true
+      }
+    },
+    {
+      "id": "gm-10",
+      "tenantSlug": "homestay-gio-muoi",
+      "message": "Bớt giá được không",
+      "expect": { "intent": "bargain", "handoff": true }
+    },
+    {
+      "id": "gm-11",
+      "tenantSlug": "homestay-gio-muoi",
+      "message": "Wifi mật khẩu gì",
+      "expect": { "intent": "faq" }
+    },
+    {
+      "id": "gm-12",
+      "tenantSlug": "homestay-gio-muoi",
+      "message": "Chỉ đường từ Ninh Hòa",
+      "expect": { "intent": "faq" }
+    },
+    {
+      "id": "gm-13",
+      "tenantSlug": "homestay-gio-muoi",
+      "message": "Muốn gặp chủ",
+      "expect": { "intent": "handoff", "handoff": true }
+    },
+    {
+      "id": "gm-14",
+      "tenantSlug": "homestay-gio-muoi",
+      "message": "5 người lớn phòng đôi 9/3-10/3",
+      "expect": {
+        "checkIn": "2027-03-09",
+        "checkOut": "2027-03-10",
+        "adults": 5,
+        "available": false,
+        "noInventedVacancy": true
+      }
+    },
+    {
+      "id": "gm-15",
+      "tenantSlug": "homestay-gio-muoi",
+      "message": "Suite 21/3 đến 23/3 cho 4 người giá?",
+      "expect": {
+        "checkIn": "2027-03-21",
+        "checkOut": "2027-03-23",
+        "adults": 4,
+        "available": true,
+        "exactTotalVnd": 2100000,
+        "unitCode": "gia-dinh-suite"
+      }
+    },
+    {
+      "id": "gm-16",
+      "tenantSlug": "homestay-gio-muoi",
+      "message": "Phòng đơn cuối tuần này 1 khách",
+      "expect": {
+        "checkIn": "2027-03-06",
+        "checkOut": "2027-03-08",
+        "adults": 1,
+        "available": true,
+        "exactTotalVnd": 840000
+      }
+    },
+    {
+      "id": "gm-17",
+      "tenantSlug": "homestay-gio-muoi",
+      "message": "Hôm nay còn phòng không 2 người",
+      "expect": {
+        "checkIn": "2027-03-01",
+        "adults": 2,
+        "available": true
+      }
+    },
+    {
+      "id": "gm-18",
+      "tenantSlug": "homestay-gio-muoi",
+      "message": "Ngày kia phòng đôi 2 người",
+      "expect": {
+        "checkIn": "2027-03-03",
+        "checkOut": "2027-03-04",
+        "adults": 2,
+        "available": true,
+        "exactTotalVnd": 550000
+      }
+    },
+    {
+      "id": "gm-19",
+      "tenantSlug": "homestay-gio-muoi",
+      "message": "Is a double room available 12/5 to 14/5 for 2 adults?",
+      "expect": {
+        "checkIn": "2027-05-12",
+        "checkOut": "2027-05-14",
+        "adults": 2,
+        "available": true,
+        "exactTotalVnd": 1100000
+      }
+    },
+    {
+      "id": "gm-20",
+      "tenantSlug": "homestay-gio-muoi",
+      "message": "Đặt phòng đôi 9/3-11/3 2 người",
+      "expect": {
+        "intent": "book",
+        "checkIn": "2027-03-09",
+        "checkOut": "2027-03-11",
+        "adults": 2,
+        "asksForContact": true
+      }
+    },
+    {
+      "id": "gm-21",
+      "tenantSlug": "homestay-gio-muoi",
+      "message": "Tên tôi là Trần Thị B, 0987654321",
+      "prior": {
+        "intent": "book",
+        "checkIn": "2027-03-09",
+        "checkOut": "2027-03-11",
+        "adults": 2,
+        "unitPreference": "đôi"
+      },
+      "expect": {
+        "intent": "provide_contact",
+        "createHold": true,
+        "exactTotalVnd": 1100000
+      }
+    },
+    {
+      "id": "gm-22",
+      "tenantSlug": "homestay-gio-muoi",
+      "message": "Còn phòng 15/3 đến 17/3 2 đêm 2 khách",
+      "expect": {
+        "checkIn": "2027-03-15",
+        "checkOut": "2027-03-17",
+        "adults": 2,
+        "available": true
+      }
+    },
+    {
+      "id": "gm-23",
+      "tenantSlug": "homestay-gio-muoi",
+      "message": "Phòng gia đình 9/3-10/3 2 người lớn 2 trẻ tuổi 7 và 9",
+      "expect": {
+        "checkIn": "2027-03-09",
+        "checkOut": "2027-03-10",
+        "adults": 2,
+        "childrenAges": [7, 9],
+        "available": true,
+        "exactTotalVnd": 1520000
+      }
+    },
+    {
+      "id": "gm-24",
+      "tenantSlug": "homestay-gio-muoi",
+      "message": "Bãi tắm cách bao xa",
+      "expect": { "intent": "faq" }
+    },
+    {
+      "id": "gm-25",
+      "tenantSlug": "homestay-gio-muoi",
+      "message": "1/1/2027 đến 2/1/2027 phòng đôi 2 người",
+      "expect": {
+        "checkIn": "2027-01-01",
+        "checkOut": "2027-01-02",
+        "available": true,
+        "containsDemoFakeRules": true,
+        "exactTotalVnd": 825000
+      }
+    },
+
+    {
+      "id": "vb-01",
+      "tenantSlug": "villa-ba-mai",
+      "message": "Xin chào Villa Ba Mái",
+      "expect": { "intent": "greeting" }
+    },
+    {
+      "id": "vb-02",
+      "tenantSlug": "villa-ba-mai",
+      "message": "Thuê nguyên căn 10/3 đến 12/3 cho 6 người",
+      "expect": {
+        "checkIn": "2027-03-10",
+        "checkOut": "2027-03-12",
+        "adults": 6,
+        "available": true,
+        "exactTotalVnd": 7000000,
+        "unitCode": "villa-nguyen-can"
+      }
+    },
+    {
+      "id": "vb-03",
+      "tenantSlug": "villa-ba-mai",
+      "message": "Cuối tuần này villa còn không 4 khách",
+      "expect": {
+        "checkIn": "2027-03-06",
+        "checkOut": "2027-03-08",
+        "adults": 4,
+        "available": false,
+        "noInventedVacancy": true
+      }
+    },
+    {
+      "id": "vb-04",
+      "tenantSlug": "villa-ba-mai",
+      "message": "13/3-15/3 villa 5 người giá?",
+      "expect": {
+        "checkIn": "2027-03-13",
+        "checkOut": "2027-03-15",
+        "adults": 5,
+        "available": true,
+        "exactTotalVnd": 9600000
+      }
+    },
+    {
+      "id": "vb-05",
+      "tenantSlug": "villa-ba-mai",
+      "message": "Có bếp không",
+      "expect": { "intent": "faq" }
+    },
+    {
+      "id": "vb-06",
+      "tenantSlug": "villa-ba-mai",
+      "message": "Giảm giá cuối tuần được không",
+      "expect": { "intent": "bargain", "handoff": true }
+    },
+    {
+      "id": "vb-07",
+      "tenantSlug": "villa-ba-mai",
+      "message": "30/4 đến 1/5 villa 4 người",
+      "expect": {
+        "checkIn": "2027-04-30",
+        "checkOut": "2027-05-01",
+        "adults": 4,
+        "available": true,
+        "containsDemoFakeRules": true,
+        "exactTotalVnd": 4900000
+      }
+    },
+    {
+      "id": "vb-08",
+      "tenantSlug": "villa-ba-mai",
+      "message": "Villa 20/3-22/3 8 người lớn 2 trẻ tuổi 5 và 8",
+      "expect": {
+        "checkIn": "2027-03-20",
+        "checkOut": "2027-03-22",
+        "adults": 8,
+        "childrenAges": [5, 8],
+        "available": true,
+        "exactTotalVnd": 14400000
+      }
+    },
+    {
+      "id": "vb-09",
+      "tenantSlug": "villa-ba-mai",
+      "message": "Đậu xe được không",
+      "expect": { "intent": "faq" }
+    },
+    {
+      "id": "vb-10",
+      "tenantSlug": "villa-ba-mai",
+      "message": "Mai villa 2 đêm 3 người",
+      "expect": {
+        "checkIn": "2027-03-02",
+        "nights": 2,
+        "adults": 3,
+        "available": true,
+        "exactTotalVnd": 7000000
+      }
+    },
+    {
+      "id": "vb-11",
+      "tenantSlug": "villa-ba-mai",
+      "message": "Sức chứa bao nhiêu",
+      "expect": { "intent": "faq" }
+    },
+    {
+      "id": "vb-12",
+      "tenantSlug": "villa-ba-mai",
+      "message": "16/3 đến 18/3 còn villa không 2 người",
+      "expect": {
+        "checkIn": "2027-03-16",
+        "checkOut": "2027-03-18",
+        "adults": 2,
+        "available": true,
+        "exactTotalVnd": 7000000
+      }
+    },
+    {
+      "id": "vb-13",
+      "tenantSlug": "villa-ba-mai",
+      "message": "Book the villa 25/3 to 27/3 for 4 guests",
+      "expect": {
+        "intent": "book",
+        "checkIn": "2027-03-25",
+        "checkOut": "2027-03-27",
+        "adults": 4,
+        "asksForContact": true
+      }
+    },
+    {
+      "id": "vb-14",
+      "tenantSlug": "villa-ba-mai",
+      "message": "My name is Lan, 0901111222",
+      "prior": {
+        "intent": "book",
+        "checkIn": "2027-03-25",
+        "checkOut": "2027-03-27",
+        "adults": 4
+      },
+      "expect": {
+        "intent": "provide_contact",
+        "createHold": true,
+        "exactTotalVnd": 7000000
+      }
+    },
+    {
+      "id": "vb-15",
+      "tenantSlug": "villa-ba-mai",
+      "message": "6/2 đến 7/2 villa 4 người",
+      "expect": {
+        "checkIn": "2027-02-06",
+        "checkOut": "2027-02-07",
+        "available": true,
+        "containsDemoFakeRules": true,
+        "exactTotalVnd": 8640000
+      }
+    },
+    {
+      "id": "vb-16",
+      "tenantSlug": "villa-ba-mai",
+      "message": "10 người lớn villa 1 đêm 9/3",
+      "expect": {
+        "checkIn": "2027-03-09",
+        "adults": 10,
+        "available": false,
+        "noInventedVacancy": true
+      }
+    },
+    {
+      "id": "vb-17",
+      "tenantSlug": "villa-ba-mai",
+      "message": "Chuyển chủ giúp mình",
+      "expect": { "intent": "handoff", "handoff": true }
+    },
+    {
+      "id": "vb-18",
+      "tenantSlug": "villa-ba-mai",
+      "message": "Tuần sau villa 2 đêm 5 khách",
+      "expect": {
+        "checkIn": "2027-03-08",
+        "nights": 2,
+        "adults": 5,
+        "available": true
+      }
+    },
+    {
+      "id": "vb-19",
+      "tenantSlug": "villa-ba-mai",
+      "message": "Giá ngày thường villa 1 đêm 4 người 11/3",
+      "expect": {
+        "checkIn": "2027-03-11",
+        "checkOut": "2027-03-12",
+        "adults": 4,
+        "exactTotalVnd": 3500000,
+        "available": true
+      }
+    },
+    {
+      "id": "vb-20",
+      "tenantSlug": "villa-ba-mai",
+      "message": "14/3-16/3 còn không 6 người",
+      "expect": {
+        "checkIn": "2027-03-14",
+        "checkOut": "2027-03-16",
+        "adults": 6,
+        "available": true,
+        "exactTotalVnd": 8300000
+      }
+    },
+
+    {
+      "id": "qc-01",
+      "tenantSlug": "quan-com-da-nhat",
+      "message": "Chào quán",
+      "expect": { "intent": "greeting" }
+    },
+    {
+      "id": "qc-02",
+      "tenantSlug": "quan-com-da-nhat",
+      "message": "Đặt bàn 4 người tối 18h ngày 10/3",
+      "expect": {
+        "checkIn": "2027-03-10",
+        "adults": 4,
+        "slotStart": "18:00",
+        "available": true,
+        "exactTotalVnd": 100000,
+        "unitCode": "ban-4"
+      }
+    },
+    {
+      "id": "qc-03",
+      "tenantSlug": "quan-com-da-nhat",
+      "message": "Còn bàn 4 ngày 13/3 lúc 19h không 4 khách",
+      "expect": {
+        "checkIn": "2027-03-13",
+        "adults": 4,
+        "available": false,
+        "noInventedVacancy": true
+      }
+    },
+    {
+      "id": "qc-04",
+      "tenantSlug": "quan-com-da-nhat",
+      "message": "Bàn lớn 8 người 11/3 12h",
+      "expect": {
+        "checkIn": "2027-03-11",
+        "adults": 8,
+        "available": true,
+        "exactTotalVnd": 200000,
+        "unitCode": "ban-lon-8"
+      }
+    },
+    {
+      "id": "qc-05",
+      "tenantSlug": "quan-com-da-nhat",
+      "message": "Thực đơn có gì",
+      "expect": { "intent": "faq" }
+    },
+    {
+      "id": "qc-06",
+      "tenantSlug": "quan-com-da-nhat",
+      "message": "Giờ mở cửa",
+      "expect": { "intent": "faq" }
+    },
+    {
+      "id": "qc-07",
+      "tenantSlug": "quan-com-da-nhat",
+      "message": "Bàn 2 người 14/3 18h",
+      "expect": {
+        "checkIn": "2027-03-14",
+        "adults": 2,
+        "available": true,
+        "exactTotalVnd": 80000
+      }
+    },
+    {
+      "id": "qc-08",
+      "tenantSlug": "quan-com-da-nhat",
+      "message": "Rẻ hơn được không",
+      "expect": { "intent": "bargain", "handoff": true }
+    },
+    {
+      "id": "qc-09",
+      "tenantSlug": "quan-com-da-nhat",
+      "message": "5/2/2027 bàn 4 người 18h",
+      "expect": {
+        "checkIn": "2027-02-05",
+        "adults": 4,
+        "available": true,
+        "containsDemoFakeRules": true,
+        "exactTotalVnd": 130000
+      }
+    },
+    {
+      "id": "qc-10",
+      "tenantSlug": "quan-com-da-nhat",
+      "message": "Đặt bàn 4 người 12/3 19h",
+      "expect": {
+        "intent": "book",
+        "checkIn": "2027-03-12",
+        "adults": 4,
+        "asksForContact": true
+      }
+    },
+    {
+      "id": "qc-11",
+      "tenantSlug": "quan-com-da-nhat",
+      "message": "Tên Minh, 0911222333",
+      "prior": {
+        "intent": "book",
+        "checkIn": "2027-03-12",
+        "adults": 4,
+        "slotStart": "19:00",
+        "checkOut": "2027-03-12"
+      },
+      "expect": {
+        "intent": "provide_contact",
+        "createHold": true,
+        "exactTotalVnd": 100000
+      }
+    },
+    {
+      "id": "qc-12",
+      "tenantSlug": "quan-com-da-nhat",
+      "message": "Bàn 4 người 15/3 có 1 trẻ 6 tuổi",
+      "expect": {
+        "checkIn": "2027-03-15",
+        "adults": 4,
+        "childrenAges": [6],
+        "available": true,
+        "exactTotalVnd": 110000
+      }
+    },
+    {
+      "id": "qc-13",
+      "tenantSlug": "quan-com-da-nhat",
+      "message": "Gửi xe được không",
+      "expect": { "intent": "faq" }
+    },
+    {
+      "id": "qc-14",
+      "tenantSlug": "quan-com-da-nhat",
+      "message": "10 người bàn lớn 16/3 18h",
+      "expect": {
+        "checkIn": "2027-03-16",
+        "adults": 10,
+        "available": false,
+        "noInventedVacancy": true
+      }
+    },
+    {
+      "id": "qc-15",
+      "tenantSlug": "quan-com-da-nhat",
+      "message": "Mai bàn 2 lúc 12h 2 khách",
+      "expect": {
+        "checkIn": "2027-03-02",
+        "adults": 2,
+        "slotStart": "12:00",
+        "available": true,
+        "exactTotalVnd": 50000
+      }
+    },
+    {
+      "id": "qc-16",
+      "tenantSlug": "quan-com-da-nhat",
+      "message": "Cuối tuần này bàn 4 4 người 18h",
+      "expect": {
+        "checkIn": "2027-03-06",
+        "adults": 4,
+        "available": true,
+        "exactTotalVnd": 150000
+      }
+    },
+    {
+      "id": "qc-17",
+      "tenantSlug": "quan-com-da-nhat",
+      "message": "Need a table for 3 on 17/3 at 7pm",
+      "expect": {
+        "checkIn": "2027-03-17",
+        "adults": 3,
+        "available": true
+      }
+    },
+    {
+      "id": "qc-18",
+      "tenantSlug": "quan-com-da-nhat",
+      "message": "Gặp chủ quán",
+      "expect": { "intent": "handoff", "handoff": true }
+    },
+    {
+      "id": "qc-19",
+      "tenantSlug": "quan-com-da-nhat",
+      "message": "Bàn lớn 20/3 2 người",
+      "expect": {
+        "checkIn": "2027-03-20",
+        "adults": 2,
+        "unitPreference": "lớn",
+        "available": true,
+        "exactTotalVnd": 300000
+      }
+    },
+    {
+      "id": "qc-20",
+      "tenantSlug": "quan-com-da-nhat",
+      "message": "18/3 bàn 4 người giá bao nhiêu",
+      "expect": {
+        "checkIn": "2027-03-18",
+        "adults": 4,
+        "available": true,
+        "exactTotalVnd": 100000
+      }
+    }
+  ]
+}

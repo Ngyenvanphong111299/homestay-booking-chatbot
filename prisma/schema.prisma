@@ -1,0 +1,140 @@
+// Demo portfolio — SQLite for zero-ops local/CI runs
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Tenant {
+  id               String   @id @default(cuid())
+  slug             String   @unique
+  name             String
+  type             String // homestay | villa | restaurant
+  tagline          String
+  description      String
+  brandColor       String
+  accentColor      String
+  timezone         String   @default("Asia/Saigon")
+  depositPercent   Int
+  checkInTime      String
+  checkOutTime     String
+  contactPhone     String // fictional demo phone
+  contactZalo      String // fictional
+  bankName         String // DEMO mock bank
+  bankAccountName  String
+  bankAccountNumber String
+  policiesJson     String // JSON policies
+  faqJson          String // JSON FAQ entries
+  holidayRulesJson String // DEMO FAKE holiday/Tết price multipliers
+  childRulesJson   String // DEMO FAKE child surcharge rules
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  inventoryUnits   InventoryUnit[]
+  bookingRequests  BookingRequest[]
+  zaloMessages     ZaloMessage[]
+  chatSessions     ChatSession[]
+}
+
+model InventoryUnit {
+  id               String   @id @default(cuid())
+  tenantId         String
+  code             String
+  name             String
+  kind             String // room_class | villa | table
+  description      String
+  capacityAdults   Int
+  capacityChildren Int      @default(0)
+  quantity         Int // how many physical units of this class
+  weekdayPriceVnd  Int
+  weekendPriceVnd  Int
+  amenitiesJson    String   @default("[]")
+  sortOrder        Int      @default(0)
+  createdAt        DateTime @default(now())
+
+  tenant           Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  calendarBlocks   CalendarBlock[]
+  bookingRequests  BookingRequest[]
+
+  @@unique([tenantId, code])
+}
+
+/// Occupied / blocked inventory for a calendar day (YYYY-MM-DD in tenant TZ)
+model CalendarBlock {
+  id               String   @id @default(cuid())
+  inventoryUnitId  String
+  date             String // YYYY-MM-DD
+  quantity         Int      @default(1)
+  reason           String // confirmed | manual | hold
+  bookingRequestId String?
+  createdAt        DateTime @default(now())
+
+  inventoryUnit    InventoryUnit @relation(fields: [inventoryUnitId], references: [id], onDelete: Cascade)
+
+  @@index([inventoryUnitId, date])
+  @@index([bookingRequestId])
+}
+
+model BookingRequest {
+  id                String   @id @default(cuid())
+  tenantId          String
+  inventoryUnitId   String
+  status            String // pending | held | confirmed | rejected | expired
+  guestName         String?
+  guestPhone        String?
+  checkIn           String // YYYY-MM-DD
+  checkOut          String // YYYY-MM-DD (exclusive for lodging) or same-day for restaurant
+  nights            Int      @default(0)
+  adults            Int
+  childrenCount     Int      @default(0)
+  childrenAgesJson  String   @default("[]")
+  partySize         Int // adults + children
+  slotStart         String? // restaurant HH:mm
+  slotEnd           String? // restaurant HH:mm
+  unitPreference    String?
+  priceBreakdownJson String
+  totalVnd          Int
+  depositVnd        Int
+  holdExpiresAt     DateTime?
+  ownerNote         String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  decidedAt         DateTime?
+
+  tenant            Tenant         @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  inventoryUnit     InventoryUnit  @relation(fields: [inventoryUnitId], references: [id])
+  zaloMessages      ZaloMessage[]
+
+  @@index([tenantId, status])
+  @@index([holdExpiresAt])
+}
+
+model ZaloMessage {
+  id               String   @id @default(cuid())
+  tenantId         String
+  bookingRequestId String?
+  direction        String   @default("inbound") // inbound to owner mock
+  title            String
+  body             String
+  read             Boolean  @default(false)
+  createdAt        DateTime @default(now())
+
+  tenant           Tenant          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  bookingRequest   BookingRequest? @relation(fields: [bookingRequestId], references: [id])
+
+  @@index([tenantId, createdAt])
+}
+
+model ChatSession {
+  id           String   @id @default(cuid())
+  tenantId     String
+  messagesJson String   @default("[]")
+  lastIntentJson String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  tenant       Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+}

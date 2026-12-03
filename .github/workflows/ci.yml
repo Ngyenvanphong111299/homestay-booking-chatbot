@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main, cursor/**]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-test-eval:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: file:./ci.db
+      LLM_PROVIDER: mock
+      HOLD_MINUTES: "15"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Prisma generate + db
+        run: |
+          npx prisma generate
+          rm -f prisma/ci.db prisma/ci.db-journal prisma/dev.db prisma/dev.db-journal
+          npx prisma db push
+          npm run db:seed
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Offline eval
+        run: npm run eval
+
+      - name: Upload offline eval artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-offline-results
+          path: evals/results/offline-latest.*
