@@ -51,6 +51,7 @@ export async function createHeldBooking(args: {
   guestPhone: string;
   breakdown: PriceBreakdown;
   tenantName: string;
+  tenantSlug: string;
   unitName: string;
 }): Promise<{ ok: true; bookingId: string; holdExpiresAt: Date } | { ok: false; error: string }> {
   await expireStaleHolds();
@@ -126,7 +127,7 @@ export async function createHeldBooking(args: {
       `Tổng: ${args.breakdown.totalVnd.toLocaleString("vi-VN")}đ`,
       `Cọc demo ${args.breakdown.depositPercent}%: ${args.breakdown.depositVnd.toLocaleString("vi-VN")}đ`,
       `Hold hết hạn: ${holdExpiresAt.toISOString()} (${HOLD_MINUTES} phút)`,
-      `Duyệt trong admin: /admin/${/* slug filled by caller UI */ ""}`,
+      `Duyệt trong admin: /admin/${args.tenantSlug}`,
     ].join("\n");
 
     await tx.zaloMessage.create({

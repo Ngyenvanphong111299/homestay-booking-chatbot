@@ -180,6 +180,7 @@ export async function handleChatMessage(args: {
           guestPhone: intent.guestPhone!,
           breakdown: best.breakdown,
           tenantName: tenant.name,
+          tenantSlug: tenant.slug,
           unitName: best.unit.name,
         });
         if (!result.ok) {

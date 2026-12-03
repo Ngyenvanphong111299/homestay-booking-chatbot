@@ -1,6 +1,6 @@
 # Eval results (mock)
 
-Generated: 2026-12-03T06:49:45.490Z
+Generated: 2026-12-03T06:54:53.432Z
 
 | Metric | Value |
 |---|---|
@@ -13,7 +13,7 @@ Generated: 2026-12-03T06:49:45.490Z
 | Hold creation accuracy | 1 |
 | Hallucinated price/vacancy count | 0 |
 | Latency p50 (ms) | 5 |
-| Latency p95 (ms) | 14 |
+| Latency p95 (ms) | 9 |
 | Prompt tokens (sum) | 0 |
 | Completion tokens (sum) | 0 |
 
