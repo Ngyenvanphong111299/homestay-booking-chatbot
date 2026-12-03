@@ -6,8 +6,11 @@ import {
   todayInSaigon,
   anyLargerUnit,
 } from "@/lib/engine";
-import { parseGuestMessage } from "@/lib/llm/minimax";
-import { phraseReplyFromEngine } from "@/lib/llm/mock-parser";
+import { parseGuestMessage, type LlmParseResult } from "@/lib/llm/minimax";
+import {
+  phraseReplyFromEngine,
+  validateReplyAgainstEngine,
+} from "@/lib/llm/mock-parser";
 import { createHeldBooking, expireStaleHolds } from "@/lib/bookings/hold";
 import type {
   ChildRule,
@@ -70,6 +73,11 @@ export async function handleChatMessage(args: {
   provider?: "mock" | "minimax";
   /** Override Asia/Saigon "today" (YYYY-MM-DD) — used by evals for determinism */
   todayOverride?: string;
+  /**
+   * Reuse a parse already done for this turn (evals / multi-step).
+   * When set, the orchestrator does NOT call the LLM again.
+   */
+  preParsed?: LlmParseResult;
 }) {
   const ctx = await loadTenantContext(args.slug);
   if (!ctx) return { error: "tenant_not_found" as const };
@@ -90,12 +98,14 @@ export async function handleChatMessage(args: {
     ? (JSON.parse(session.lastIntentJson) as Partial<GuestIntent>)
     : undefined;
 
-  const parsed = await parseGuestMessage(args.message, {
-    today,
-    tenantType: tenant.type as TenantType,
-    prior,
-    provider: args.provider,
-  });
+  const parsed =
+    args.preParsed ??
+    (await parseGuestMessage(args.message, {
+      today,
+      tenantType: tenant.type as TenantType,
+      prior,
+      provider: args.provider,
+    }));
 
   const intent = mergePrior(parsed.intent, prior);
   const lang = intent.language;
@@ -147,7 +157,10 @@ export async function handleChatMessage(args: {
           : "Câu hỏi ngoài FAQ demo — em chuyển chủ hỗ trợ."
       );
     }
-  } else if (intent.intent === "provide_contact" || (intent.intent === "book" && intent.guestName && intent.guestPhone)) {
+  } else if (
+    intent.intent === "provide_contact" ||
+    (intent.intent === "book" && intent.guestName && intent.guestPhone)
+  ) {
     if (!canQuote) {
       lines.push(
         lang === "en"
@@ -231,7 +244,12 @@ export async function handleChatMessage(args: {
           : "Để đặt, anh/chị cho em ngày, số khách, rồi tên + SĐT nhé."
       );
     }
-  } else if (canQuote && (intent.intent === "availability" || intent.intent === "price" || intent.intent === "unknown")) {
+  } else if (
+    canQuote &&
+    (intent.intent === "availability" ||
+      intent.intent === "price" ||
+      intent.intent === "unknown")
+  ) {
     const query = buildQuery()!;
     engineQuotes = quoteAvailability(query);
     const available = engineQuotes.filter((q) => q.available);
@@ -239,20 +257,22 @@ export async function handleChatMessage(args: {
       const sold = engineQuotes.filter((q) => q.reasonUnavailable === "sold_out");
       const over = engineQuotes.filter((q) => q.reasonUnavailable === "over_capacity");
       if (over.length && !sold.length) {
-        const larger = anyLargerUnit(units, intent.adults ?? 1, (intent.childrenAges ?? []).length);
+        const larger = anyLargerUnit(
+          units,
+          intent.adults ?? 1,
+          (intent.childrenAges ?? []).length
+        );
         lines.push(
           lang === "en"
             ? `Party exceeds capacity of preferred units.` +
-              (larger ? ` Try ${larger.name}.` : " Handing off to owner.")
+                (larger ? ` Try ${larger.name}.` : " Handing off to owner.")
             : `Số khách vượt sức chứa hạng đã chọn.` +
-              (larger ? ` Gợi ý ${larger.name}.` : " Em chuyển chủ nhé.")
+                (larger ? ` Gợi ý ${larger.name}.` : " Em chuyển chủ nhé.")
         );
         if (!larger) handoff = true;
       } else {
         lines.push(
-          lang === "en"
-            ? "Sold out for those dates."
-            : "Đã hết chỗ cho lịch đó."
+          lang === "en" ? "Sold out for those dates." : "Đã hết chỗ cho lịch đó."
         );
         const suggestions = sold.flatMap((s) => s.suggestedDates ?? []).slice(0, 3);
         if (suggestions.length) {
@@ -328,12 +348,19 @@ export async function handleChatMessage(args: {
         }
       : undefined;
 
-  const reply = phraseReplyFromEngine({
+  let reply = phraseReplyFromEngine({
     intent,
     tenantName: tenant.name,
     lines,
     depositInfo,
     language: lang,
+  });
+
+  reply = validateReplyAgainstEngine({
+    reply,
+    quotes: engineQuotes,
+    language: lang,
+    tenantName: tenant.name,
   });
 
   const history = JSON.parse(session.messagesJson) as {

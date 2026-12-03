@@ -91,12 +91,24 @@ export function resolveRelativeDates(
     if (day === 0) toSat = 6; // Sunday → next Saturday
     if (day === 6) toSat = 0;
     const sat = addDaysStr(today, toSat);
-    const mon = addDaysStr(sat, 2);
-    return { checkIn: sat, checkOut: mon, nights: 2, ...mention("cuối tuần này") };
+    // Default: Sat check-in → Mon check-out (2 nights) unless nights stated
+    const nights = nightsFromText ?? 2;
+    return {
+      checkIn: sat,
+      checkOut: addDaysStr(sat, nights),
+      nights,
+      ...mention("cuối tuần này"),
+    };
   }
   if (/tuần\s*sau|tuan\s*sau|next\s*week/.test(lower)) {
     const cin = addDaysStr(today, 7);
-    return { checkIn: cin, checkOut: addDaysStr(cin, 2), nights: 2, ...mention("tuần sau") };
+    const nights = nightsFromText ?? 2;
+    return {
+      checkIn: cin,
+      checkOut: addDaysStr(cin, nights),
+      nights,
+      ...mention("tuần sau"),
+    };
   }
 
   // Explicit ranges: 12/5-14/5, 12-14/5, 2026-05-12 đến 14/5

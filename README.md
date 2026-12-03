@@ -33,10 +33,12 @@ flowchart LR
 
 ### How the engine prevents hallucination
 
-1. The LLM (or offline mock parser) **only** extracts intent: dates, nights, guests, children ages, room/table preference, contact info.
-2. **All** vacancy and VND amounts come from pure TypeScript functions in `src/lib/engine/` (unit-tested).
-3. The reply phrasing layer may only surface numbers present in the engine `PriceBreakdown` / availability quotes.
-4. Bargaining and out-of-FAQ questions **handoff** to the owner — the bot never invents discounts or rooms.
+1. The LLM (or offline mock parser) extracts **slots only** (raw date expressions, nights, guests, preference, contact). It does **not** resolve relative dates to ISO and never invents vacancy or VND.
+2. A TypeScript `normalizeGuestIntent` layer deterministically resolves Vietnamese relative dates (`mai`, `cuối tuần này`, …), phones, guest counts, and unit preference against a fixed Asia/Saigon “today”.
+3. **All** vacancy and VND amounts come from pure TypeScript functions in `src/lib/engine/` (unit-tested).
+4. Replies are phrased from engine quotes and then validated — a reply that claims vacancy or prices the engine did not produce is replaced.
+5. Bargaining and out-of-FAQ questions **handoff** to the owner — the bot never invents discounts or rooms.
+6. Each chat turn parses the LLM **once**; the orchestrator reuses that result (no second parse).
 
 ### How holds expire
 
@@ -85,7 +87,7 @@ Set `LLM_PROVIDER=minimax` and a local `MINIMAX_API_KEY` to use the live API. Ne
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | ESLint |
 | `npm run eval` | Offline mock eval → `evals/results/offline-latest.*` |
-| `npm run eval:minimax` | Live MiniMax eval (concurrency default 1) |
+| `npm run eval:minimax` | Live MiniMax eval (concurrency 1, 1500ms delay). Flags: `--ids=a,b` `--delay=ms` |
 | `npm run db:seed` | Reseed fictional tenants |
 
 ## Pages
@@ -120,13 +122,31 @@ Metrics: availability accuracy, price accuracy (exact VND), zero hallucinated pr
 
 Source: `evals/results/offline-latest.md`.
 
-### MiniMax results (placeholder — run separately)
+### MiniMax v1 baseline (pre-fix, committed)
 
-> **TODO:** Replace this section after running `npm run eval:minimax` and pasting `evals/results/minimax-*.md` numbers here. MiniMax result JSON/MD filenames matching `minimax-*` are gitignored so only offline artifacts are committed by default.
+Source: `evals/results/minimax-baseline-v1.md` — MiniMax-M3.1-Flash, concurrency 1, 1500ms gap, 0 rate-limit errors. These numbers are an honest pre-fix baseline, **not** a success claim.
 
 | Metric | Value |
 |---|---|
-| Cases | _pending_ |
+| Cases | 65 |
+| Passed | 51 (78.5%) |
+| Availability accuracy | 0.8537 (35/41) |
+| Price accuracy (exact VND) | 0.8182 (27/33) |
+| Date-parse accuracy | 0.8864 (39/44) |
+| Hold creation accuracy | 1.00 (3/3) |
+| Hallucinated price/vacancy count | 1 (qc-03) |
+| Latency p50 / p95 (ms) | 8070 / 37493 |
+| Tokens (prompt / completion) | 31126 / 36418 (67544 total) |
+
+Main failure classes: LLM-resolved relative dates (weekend = 1 night), missing checkout for `mai`/`ngày kia`, contact intent not forced from phone+name, guest-count misses (`villa 5 người`, `bàn 4 người … 1 trẻ`), one invented vacancy when `bàn 4` preference was not applied, and a double-parse price drift on Tết dates (vb-15).
+
+### MiniMax post-fix (placeholder)
+
+> **TODO:** After pulling these architectural fixes, re-run `npm run eval:minimax` and paste numbers here (and/or send the result files). Fresh `minimax-*.{json,md}` outputs remain gitignored except `minimax-baseline-v1.*`.
+
+| Metric | Value |
+|---|---|
+| Cases | _pending post-fix run_ |
 | Passed | _pending_ |
 | Availability accuracy | _pending_ |
 | Price accuracy (exact VND) | _pending_ |

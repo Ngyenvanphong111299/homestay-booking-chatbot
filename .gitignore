@@ -51,6 +51,8 @@ prisma/*.db-journal
 *.db
 *.db-journal
 
-# eval real API results (commit offline only)
+# eval real API results (commit offline + explicit baselines only)
 evals/results/minimax-*.json
 evals/results/minimax-*.md
+!evals/results/minimax-baseline-v1.json
+!evals/results/minimax-baseline-v1.md
