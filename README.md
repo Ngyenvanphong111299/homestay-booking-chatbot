@@ -87,7 +87,7 @@ Set `LLM_PROVIDER=minimax` and a local `MINIMAX_API_KEY` to use the live API. Ne
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | ESLint |
 | `npm run eval` | Offline mock eval → `evals/results/offline-latest.*` |
-| `npm run eval:minimax` | Live MiniMax eval (concurrency 1, 1500ms delay). Flags: `--ids=a,b` `--delay=ms` |
+| `npm run eval:minimax` | Live MiniMax eval (concurrency 1, 1500ms delay). Flags: `--ids=a,b` `--delay-ms=ms` |
 | `npm run db:seed` | Reseed fictional tenants |
 
 ## Pages

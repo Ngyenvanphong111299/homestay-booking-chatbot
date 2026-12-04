@@ -3,7 +3,7 @@
  * Usage:
  *   npx tsx evals/run.ts                              # mock (default)
  *   npx tsx evals/run.ts --provider=minimax --concurrency=1
- *   npx tsx evals/run.ts --provider=minimax --delay=1500
+ *   npx tsx evals/run.ts --provider=minimax --delay-ms=1500
  *   npx tsx evals/run.ts --ids=gm-04,vb-15,qc-03
  */
 import { readFileSync, writeFileSync, mkdirSync } from "fs";
@@ -63,7 +63,8 @@ function sleep(ms: number) {
 async function main() {
   const provider = (arg("provider", "mock") as "mock" | "minimax") ?? "mock";
   const concurrency = Number(arg("concurrency", "1"));
-  const delayMs = Number(arg("delay", "0"));
+  // Prefer --delay-ms; keep --delay as an alias
+  const delayMs = Number(arg("delay-ms") ?? arg("delay", "0"));
   const idsFilter = arg("ids");
   const idSet = idsFilter
     ? new Set(

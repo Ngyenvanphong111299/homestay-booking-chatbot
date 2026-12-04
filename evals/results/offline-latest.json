@@ -16,7 +16,7 @@
       "hallucinatedPriceOrVacancyCount": 0,
       "latencyMs": {
         "p50": 4,
-        "p95": 10,
+        "p95": 9,
         "mean": 5
       },
       "tokens": {
@@ -40,7 +40,7 @@
       "id": "gm-02",
       "pass": true,
       "failures": [],
-      "latencyMs": 13,
+      "latencyMs": 16,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -49,7 +49,7 @@
       "id": "gm-03",
       "pass": true,
       "failures": [],
-      "latencyMs": 8,
+      "latencyMs": 6,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -58,7 +58,7 @@
       "id": "gm-04",
       "pass": true,
       "failures": [],
-      "latencyMs": 6,
+      "latencyMs": 7,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -67,7 +67,7 @@
       "id": "gm-05",
       "pass": true,
       "failures": [],
-      "latencyMs": 5,
+      "latencyMs": 7,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -76,7 +76,7 @@
       "id": "gm-06",
       "pass": true,
       "failures": [],
-      "latencyMs": 5,
+      "latencyMs": 6,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -85,7 +85,7 @@
       "id": "gm-07",
       "pass": true,
       "failures": [],
-      "latencyMs": 6,
+      "latencyMs": 5,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -94,7 +94,7 @@
       "id": "gm-08",
       "pass": true,
       "failures": [],
-      "latencyMs": 5,
+      "latencyMs": 7,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -103,7 +103,7 @@
       "id": "gm-09",
       "pass": true,
       "failures": [],
-      "latencyMs": 4,
+      "latencyMs": 5,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -112,7 +112,7 @@
       "id": "gm-10",
       "pass": true,
       "failures": [],
-      "latencyMs": 9,
+      "latencyMs": 6,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -139,7 +139,7 @@
       "id": "gm-13",
       "pass": true,
       "failures": [],
-      "latencyMs": 6,
+      "latencyMs": 3,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -148,7 +148,7 @@
       "id": "gm-14",
       "pass": true,
       "failures": [],
-      "latencyMs": 4,
+      "latencyMs": 7,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -157,7 +157,7 @@
       "id": "gm-15",
       "pass": true,
       "failures": [],
-      "latencyMs": 6,
+      "latencyMs": 4,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -166,7 +166,7 @@
       "id": "gm-16",
       "pass": true,
       "failures": [],
-      "latencyMs": 4,
+      "latencyMs": 3,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -184,7 +184,7 @@
       "id": "gm-18",
       "pass": true,
       "failures": [],
-      "latencyMs": 3,
+      "latencyMs": 5,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -193,7 +193,7 @@
       "id": "gm-19",
       "pass": true,
       "failures": [],
-      "latencyMs": 7,
+      "latencyMs": 5,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -202,7 +202,7 @@
       "id": "gm-20",
       "pass": true,
       "failures": [],
-      "latencyMs": 5,
+      "latencyMs": 6,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -211,7 +211,7 @@
       "id": "gm-21",
       "pass": true,
       "failures": [],
-      "latencyMs": 15,
+      "latencyMs": 16,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -229,7 +229,7 @@
       "id": "gm-23",
       "pass": true,
       "failures": [],
-      "latencyMs": 5,
+      "latencyMs": 4,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -247,7 +247,7 @@
       "id": "gm-25",
       "pass": true,
       "failures": [],
-      "latencyMs": 4,
+      "latencyMs": 6,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -274,7 +274,7 @@
       "id": "qc-03",
       "pass": true,
       "failures": [],
-      "latencyMs": 8,
+      "latencyMs": 4,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -283,7 +283,7 @@
       "id": "qc-04",
       "pass": true,
       "failures": [],
-      "latencyMs": 8,
+      "latencyMs": 3,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -319,7 +319,7 @@
       "id": "qc-08",
       "pass": true,
       "failures": [],
-      "latencyMs": 6,
+      "latencyMs": 5,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -328,7 +328,7 @@
       "id": "qc-09",
       "pass": true,
       "failures": [],
-      "latencyMs": 5,
+      "latencyMs": 6,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -337,7 +337,7 @@
       "id": "qc-10",
       "pass": true,
       "failures": [],
-      "latencyMs": 5,
+      "latencyMs": 6,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -346,7 +346,7 @@
       "id": "qc-11",
       "pass": true,
       "failures": [],
-      "latencyMs": 10,
+      "latencyMs": 9,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -373,7 +373,7 @@
       "id": "qc-14",
       "pass": true,
       "failures": [],
-      "latencyMs": 5,
+      "latencyMs": 4,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -400,7 +400,7 @@
       "id": "qc-17",
       "pass": true,
       "failures": [],
-      "latencyMs": 3,
+      "latencyMs": 4,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -409,7 +409,7 @@
       "id": "qc-18",
       "pass": true,
       "failures": [],
-      "latencyMs": 4,
+      "latencyMs": 3,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -418,7 +418,7 @@
       "id": "qc-19",
       "pass": true,
       "failures": [],
-      "latencyMs": 3,
+      "latencyMs": 4,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -427,7 +427,7 @@
       "id": "qc-20",
       "pass": true,
       "failures": [],
-      "latencyMs": 3,
+      "latencyMs": 5,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -436,7 +436,7 @@
       "id": "vb-01",
       "pass": true,
       "failures": [],
-      "latencyMs": 1,
+      "latencyMs": 0,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -445,7 +445,7 @@
       "id": "vb-02",
       "pass": true,
       "failures": [],
-      "latencyMs": 4,
+      "latencyMs": 6,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -454,7 +454,7 @@
       "id": "vb-03",
       "pass": true,
       "failures": [],
-      "latencyMs": 4,
+      "latencyMs": 6,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -463,7 +463,7 @@
       "id": "vb-04",
       "pass": true,
       "failures": [],
-      "latencyMs": 3,
+      "latencyMs": 5,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -481,7 +481,7 @@
       "id": "vb-06",
       "pass": true,
       "failures": [],
-      "latencyMs": 4,
+      "latencyMs": 5,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -490,7 +490,7 @@
       "id": "vb-07",
       "pass": true,
       "failures": [],
-      "latencyMs": 4,
+      "latencyMs": 10,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -499,7 +499,7 @@
       "id": "vb-08",
       "pass": true,
       "failures": [],
-      "latencyMs": 3,
+      "latencyMs": 4,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -517,7 +517,7 @@
       "id": "vb-10",
       "pass": true,
       "failures": [],
-      "latencyMs": 6,
+      "latencyMs": 5,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -553,7 +553,7 @@
       "id": "vb-14",
       "pass": true,
       "failures": [],
-      "latencyMs": 11,
+      "latencyMs": 9,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -562,7 +562,7 @@
       "id": "vb-15",
       "pass": true,
       "failures": [],
-      "latencyMs": 8,
+      "latencyMs": 3,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -571,7 +571,7 @@
       "id": "vb-16",
       "pass": true,
       "failures": [],
-      "latencyMs": 6,
+      "latencyMs": 4,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -580,7 +580,7 @@
       "id": "vb-17",
       "pass": true,
       "failures": [],
-      "latencyMs": 4,
+      "latencyMs": 7,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -589,7 +589,7 @@
       "id": "vb-18",
       "pass": true,
       "failures": [],
-      "latencyMs": 4,
+      "latencyMs": 6,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -598,7 +598,7 @@
       "id": "vb-19",
       "pass": true,
       "failures": [],
-      "latencyMs": 6,
+      "latencyMs": 4,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
@@ -607,7 +607,7 @@
       "id": "vb-20",
       "pass": true,
       "failures": [],
-      "latencyMs": 5,
+      "latencyMs": 6,
       "promptTokens": 0,
       "completionTokens": 0,
       "provider": "mock"
