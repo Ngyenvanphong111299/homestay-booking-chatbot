@@ -1,0 +1,815 @@
+{
+  "summary": {
+    "provider": "minimax",
+    "concurrency": 1,
+    "anchorToday": "2027-03-01",
+    "totalCases": 65,
+    "passed": 51,
+    "failed": 14,
+    "metrics": {
+      "availabilityAccuracy": 0.8537,
+      "priceAccuracyExactVnd": 0.8182,
+      "dateParseAccuracy": 0.8864,
+      "holdCreationAccuracy": 1,
+      "hallucinatedPriceOrVacancyCount": 1,
+      "latencyMs": {
+        "p50": 8070,
+        "p95": 37493,
+        "mean": 13460
+      },
+      "tokens": {
+        "promptSum": 31126,
+        "completionSum": 36418
+      }
+    },
+    "failedCases": [
+      {
+        "id": "gm-04",
+        "pass": false,
+        "failures": [
+          "checkOut:2027-03-07!=2027-03-08",
+          "price:680000!=1360000"
+        ],
+        "latencyMs": 20648,
+        "promptTokens": 482,
+        "completionTokens": 831,
+        "provider": "minimax"
+      },
+      {
+        "id": "gm-05",
+        "pass": false,
+        "failures": [
+          "checkOut:undefined!=2027-03-03",
+          "available:false!=true",
+          "price:undefined!=350000"
+        ],
+        "latencyMs": 4642,
+        "promptTokens": 475,
+        "completionTokens": 223,
+        "provider": "minimax"
+      },
+      {
+        "id": "gm-16",
+        "pass": false,
+        "failures": [
+          "checkOut:2027-03-07!=2027-03-08",
+          "price:770000!=840000"
+        ],
+        "latencyMs": 105122,
+        "promptTokens": 478,
+        "completionTokens": 12030,
+        "provider": "minimax"
+      },
+      {
+        "id": "gm-17",
+        "pass": false,
+        "failures": [
+          "available:false!=true"
+        ],
+        "latencyMs": 5942,
+        "promptTokens": 474,
+        "completionTokens": 229,
+        "provider": "minimax"
+      },
+      {
+        "id": "gm-18",
+        "pass": false,
+        "failures": [
+          "checkOut:undefined!=2027-03-04",
+          "available:false!=true",
+          "price:undefined!=550000"
+        ],
+        "latencyMs": 6057,
+        "promptTokens": 476,
+        "completionTokens": 313,
+        "provider": "minimax"
+      },
+      {
+        "id": "gm-21",
+        "pass": false,
+        "failures": [
+          "intent:book!=provide_contact"
+        ],
+        "latencyMs": 16458,
+        "promptTokens": 514,
+        "completionTokens": 418,
+        "provider": "minimax"
+      },
+      {
+        "id": "qc-03",
+        "pass": false,
+        "failures": [
+          "available:true!=false",
+          "invented_vacancy"
+        ],
+        "latencyMs": 7012,
+        "promptTokens": 481,
+        "completionTokens": 405,
+        "provider": "minimax"
+      },
+      {
+        "id": "qc-09",
+        "pass": false,
+        "failures": [
+          "available:false!=true",
+          "price:undefined!=130000"
+        ],
+        "latencyMs": 19347,
+        "promptTokens": 474,
+        "completionTokens": 497,
+        "provider": "minimax"
+      },
+      {
+        "id": "qc-12",
+        "pass": false,
+        "failures": [
+          "adults:3!=4"
+        ],
+        "latencyMs": 12019,
+        "promptTokens": 481,
+        "completionTokens": 479,
+        "provider": "minimax"
+      },
+      {
+        "id": "vb-03",
+        "pass": false,
+        "failures": [
+          "checkOut:2027-03-07!=2027-03-08"
+        ],
+        "latencyMs": 23126,
+        "promptTokens": 475,
+        "completionTokens": 1192,
+        "provider": "minimax"
+      },
+      {
+        "id": "vb-04",
+        "pass": false,
+        "failures": [
+          "adults:undefined!=5"
+        ],
+        "latencyMs": 8705,
+        "promptTokens": 475,
+        "completionTokens": 351,
+        "provider": "minimax"
+      },
+      {
+        "id": "vb-14",
+        "pass": false,
+        "failures": [
+          "intent:book!=provide_contact"
+        ],
+        "latencyMs": 6946,
+        "promptTokens": 505,
+        "completionTokens": 380,
+        "provider": "minimax"
+      },
+      {
+        "id": "vb-15",
+        "pass": false,
+        "failures": [
+          "price:4800000!=8640000",
+          "missing_demo_fake_flag"
+        ],
+        "latencyMs": 65720,
+        "promptTokens": 475,
+        "completionTokens": 1463,
+        "provider": "minimax"
+      },
+      {
+        "id": "vb-18",
+        "pass": false,
+        "failures": [
+          "available:false!=true"
+        ],
+        "latencyMs": 37182,
+        "promptTokens": 471,
+        "completionTokens": 870,
+        "provider": "minimax"
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "gm-01",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 1376,
+      "promptTokens": 465,
+      "completionTokens": 104,
+      "provider": "minimax"
+    },
+    {
+      "id": "gm-02",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 15631,
+      "promptTokens": 494,
+      "completionTokens": 229,
+      "provider": "minimax"
+    },
+    {
+      "id": "gm-03",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 13394,
+      "promptTokens": 481,
+      "completionTokens": 339,
+      "provider": "minimax"
+    },
+    {
+      "id": "gm-04",
+      "pass": false,
+      "failures": [
+        "checkOut:2027-03-07!=2027-03-08",
+        "price:680000!=1360000"
+      ],
+      "latencyMs": 20648,
+      "promptTokens": 482,
+      "completionTokens": 831,
+      "provider": "minimax"
+    },
+    {
+      "id": "gm-05",
+      "pass": false,
+      "failures": [
+        "checkOut:undefined!=2027-03-03",
+        "available:false!=true",
+        "price:undefined!=350000"
+      ],
+      "latencyMs": 4642,
+      "promptTokens": 475,
+      "completionTokens": 223,
+      "provider": "minimax"
+    },
+    {
+      "id": "gm-06",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 11042,
+      "promptTokens": 485,
+      "completionTokens": 242,
+      "provider": "minimax"
+    },
+    {
+      "id": "gm-07",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 6439,
+      "promptTokens": 482,
+      "completionTokens": 487,
+      "provider": "minimax"
+    },
+    {
+      "id": "gm-08",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 7844,
+      "promptTokens": 501,
+      "completionTokens": 259,
+      "provider": "minimax"
+    },
+    {
+      "id": "gm-09",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 5473,
+      "promptTokens": 489,
+      "completionTokens": 209,
+      "provider": "minimax"
+    },
+    {
+      "id": "gm-10",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 6892,
+      "promptTokens": 468,
+      "completionTokens": 129,
+      "provider": "minimax"
+    },
+    {
+      "id": "gm-11",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 3261,
+      "promptTokens": 470,
+      "completionTokens": 163,
+      "provider": "minimax"
+    },
+    {
+      "id": "gm-12",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 4079,
+      "promptTokens": 475,
+      "completionTokens": 243,
+      "provider": "minimax"
+    },
+    {
+      "id": "gm-13",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 6144,
+      "promptTokens": 468,
+      "completionTokens": 137,
+      "provider": "minimax"
+    },
+    {
+      "id": "gm-14",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 7169,
+      "promptTokens": 481,
+      "completionTokens": 331,
+      "provider": "minimax"
+    },
+    {
+      "id": "gm-15",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 5633,
+      "promptTokens": 481,
+      "completionTokens": 241,
+      "provider": "minimax"
+    },
+    {
+      "id": "gm-16",
+      "pass": false,
+      "failures": [
+        "checkOut:2027-03-07!=2027-03-08",
+        "price:770000!=840000"
+      ],
+      "latencyMs": 105122,
+      "promptTokens": 478,
+      "completionTokens": 12030,
+      "provider": "minimax"
+    },
+    {
+      "id": "gm-17",
+      "pass": false,
+      "failures": [
+        "available:false!=true"
+      ],
+      "latencyMs": 5942,
+      "promptTokens": 474,
+      "completionTokens": 229,
+      "provider": "minimax"
+    },
+    {
+      "id": "gm-18",
+      "pass": false,
+      "failures": [
+        "checkOut:undefined!=2027-03-04",
+        "available:false!=true",
+        "price:undefined!=550000"
+      ],
+      "latencyMs": 6057,
+      "promptTokens": 476,
+      "completionTokens": 313,
+      "provider": "minimax"
+    },
+    {
+      "id": "gm-19",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 3133,
+      "promptTokens": 479,
+      "completionTokens": 229,
+      "provider": "minimax"
+    },
+    {
+      "id": "gm-20",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 4763,
+      "promptTokens": 483,
+      "completionTokens": 268,
+      "provider": "minimax"
+    },
+    {
+      "id": "gm-21",
+      "pass": false,
+      "failures": [
+        "intent:book!=provide_contact"
+      ],
+      "latencyMs": 16458,
+      "promptTokens": 514,
+      "completionTokens": 418,
+      "provider": "minimax"
+    },
+    {
+      "id": "gm-22",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 8070,
+      "promptTokens": 484,
+      "completionTokens": 268,
+      "provider": "minimax"
+    },
+    {
+      "id": "gm-23",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 7900,
+      "promptTokens": 497,
+      "completionTokens": 403,
+      "provider": "minimax"
+    },
+    {
+      "id": "gm-24",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 2574,
+      "promptTokens": 472,
+      "completionTokens": 144,
+      "provider": "minimax"
+    },
+    {
+      "id": "gm-25",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 19869,
+      "promptTokens": 488,
+      "completionTokens": 631,
+      "provider": "minimax"
+    },
+    {
+      "id": "qc-01",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 3318,
+      "promptTokens": 463,
+      "completionTokens": 135,
+      "provider": "minimax"
+    },
+    {
+      "id": "qc-02",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 6874,
+      "promptTokens": 482,
+      "completionTokens": 340,
+      "provider": "minimax"
+    },
+    {
+      "id": "qc-03",
+      "pass": false,
+      "failures": [
+        "available:true!=false",
+        "invented_vacancy"
+      ],
+      "latencyMs": 7012,
+      "promptTokens": 481,
+      "completionTokens": 405,
+      "provider": "minimax"
+    },
+    {
+      "id": "qc-04",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 17980,
+      "promptTokens": 475,
+      "completionTokens": 407,
+      "provider": "minimax"
+    },
+    {
+      "id": "qc-05",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 4764,
+      "promptTokens": 480,
+      "completionTokens": 217,
+      "provider": "minimax"
+    },
+    {
+      "id": "qc-06",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 1423,
+      "promptTokens": 467,
+      "completionTokens": 158,
+      "provider": "minimax"
+    },
+    {
+      "id": "qc-07",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 8686,
+      "promptTokens": 473,
+      "completionTokens": 256,
+      "provider": "minimax"
+    },
+    {
+      "id": "qc-08",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 5138,
+      "promptTokens": 466,
+      "completionTokens": 125,
+      "provider": "minimax"
+    },
+    {
+      "id": "qc-09",
+      "pass": false,
+      "failures": [
+        "available:false!=true",
+        "price:undefined!=130000"
+      ],
+      "latencyMs": 19347,
+      "promptTokens": 474,
+      "completionTokens": 497,
+      "provider": "minimax"
+    },
+    {
+      "id": "qc-10",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 9767,
+      "promptTokens": 477,
+      "completionTokens": 282,
+      "provider": "minimax"
+    },
+    {
+      "id": "qc-11",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 37493,
+      "promptTokens": 511,
+      "completionTokens": 442,
+      "provider": "minimax"
+    },
+    {
+      "id": "qc-12",
+      "pass": false,
+      "failures": [
+        "adults:3!=4"
+      ],
+      "latencyMs": 12019,
+      "promptTokens": 481,
+      "completionTokens": 479,
+      "provider": "minimax"
+    },
+    {
+      "id": "qc-13",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 2472,
+      "promptTokens": 464,
+      "completionTokens": 161,
+      "provider": "minimax"
+    },
+    {
+      "id": "qc-14",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 5684,
+      "promptTokens": 474,
+      "completionTokens": 346,
+      "provider": "minimax"
+    },
+    {
+      "id": "qc-15",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 12568,
+      "promptTokens": 473,
+      "completionTokens": 279,
+      "provider": "minimax"
+    },
+    {
+      "id": "qc-16",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 75191,
+      "promptTokens": 479,
+      "completionTokens": 2408,
+      "provider": "minimax"
+    },
+    {
+      "id": "qc-17",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 13589,
+      "promptTokens": 474,
+      "completionTokens": 252,
+      "provider": "minimax"
+    },
+    {
+      "id": "qc-18",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 5535,
+      "promptTokens": 465,
+      "completionTokens": 171,
+      "provider": "minimax"
+    },
+    {
+      "id": "qc-19",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 10052,
+      "promptTokens": 472,
+      "completionTokens": 321,
+      "provider": "minimax"
+    },
+    {
+      "id": "qc-20",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 12154,
+      "promptTokens": 476,
+      "completionTokens": 320,
+      "provider": "minimax"
+    },
+    {
+      "id": "vb-01",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 2127,
+      "promptTokens": 467,
+      "completionTokens": 150,
+      "provider": "minimax"
+    },
+    {
+      "id": "vb-02",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 10627,
+      "promptTokens": 496,
+      "completionTokens": 297,
+      "provider": "minimax"
+    },
+    {
+      "id": "vb-03",
+      "pass": false,
+      "failures": [
+        "checkOut:2027-03-07!=2027-03-08"
+      ],
+      "latencyMs": 23126,
+      "promptTokens": 475,
+      "completionTokens": 1192,
+      "provider": "minimax"
+    },
+    {
+      "id": "vb-04",
+      "pass": false,
+      "failures": [
+        "adults:undefined!=5"
+      ],
+      "latencyMs": 8705,
+      "promptTokens": 475,
+      "completionTokens": 351,
+      "provider": "minimax"
+    },
+    {
+      "id": "vb-05",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 1858,
+      "promptTokens": 465,
+      "completionTokens": 158,
+      "provider": "minimax"
+    },
+    {
+      "id": "vb-06",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 23340,
+      "promptTokens": 484,
+      "completionTokens": 735,
+      "provider": "minimax"
+    },
+    {
+      "id": "vb-07",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 10399,
+      "promptTokens": 475,
+      "completionTokens": 477,
+      "provider": "minimax"
+    },
+    {
+      "id": "vb-08",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 10101,
+      "promptTokens": 490,
+      "completionTokens": 404,
+      "provider": "minimax"
+    },
+    {
+      "id": "vb-09",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 2303,
+      "promptTokens": 466,
+      "completionTokens": 166,
+      "provider": "minimax"
+    },
+    {
+      "id": "vb-10",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 10325,
+      "promptTokens": 470,
+      "completionTokens": 251,
+      "provider": "minimax"
+    },
+    {
+      "id": "vb-11",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 2536,
+      "promptTokens": 471,
+      "completionTokens": 158,
+      "provider": "minimax"
+    },
+    {
+      "id": "vb-12",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 13924,
+      "promptTokens": 491,
+      "completionTokens": 597,
+      "provider": "minimax"
+    },
+    {
+      "id": "vb-13",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 10699,
+      "promptTokens": 488,
+      "completionTokens": 237,
+      "provider": "minimax"
+    },
+    {
+      "id": "vb-14",
+      "pass": false,
+      "failures": [
+        "intent:book!=provide_contact"
+      ],
+      "latencyMs": 6946,
+      "promptTokens": 505,
+      "completionTokens": 380,
+      "provider": "minimax"
+    },
+    {
+      "id": "vb-15",
+      "pass": false,
+      "failures": [
+        "price:4800000!=8640000",
+        "missing_demo_fake_flag"
+      ],
+      "latencyMs": 65720,
+      "promptTokens": 475,
+      "completionTokens": 1463,
+      "provider": "minimax"
+    },
+    {
+      "id": "vb-16",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 17289,
+      "promptTokens": 488,
+      "completionTokens": 501,
+      "provider": "minimax"
+    },
+    {
+      "id": "vb-17",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 4402,
+      "promptTokens": 469,
+      "completionTokens": 124,
+      "provider": "minimax"
+    },
+    {
+      "id": "vb-18",
+      "pass": false,
+      "failures": [
+        "available:false!=true"
+      ],
+      "latencyMs": 37182,
+      "promptTokens": 471,
+      "completionTokens": 870,
+      "provider": "minimax"
+    },
+    {
+      "id": "vb-19",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 30695,
+      "promptTokens": 482,
+      "completionTokens": 441,
+      "provider": "minimax"
+    },
+    {
+      "id": "vb-20",
+      "pass": true,
+      "failures": [],
+      "latencyMs": 11955,
+      "promptTokens": 474,
+      "completionTokens": 365,
+      "provider": "minimax"
+    }
+  ]
+}
