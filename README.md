@@ -122,39 +122,24 @@ Metrics: availability accuracy, price accuracy (exact VND), zero hallucinated pr
 
 Source: `evals/results/offline-latest.md`.
 
-### MiniMax v1 baseline (pre-fix, committed)
+### MiniMax live eval: v1 baseline vs post-fix v2
 
-Source: `evals/results/minimax-baseline-v1.md` — MiniMax-M3.1-Flash, concurrency 1, 1500ms gap, 0 rate-limit errors. These numbers are an honest pre-fix baseline, **not** a success claim.
+Both runs: MiniMax-M3.1-Flash, concurrency 1, 1500 ms delay, 0 rate-limit errors. Sources: `evals/results/minimax-baseline-v1.md` (pre-fix) and `evals/results/minimax-postfix-v2.md` (HEAD `918f7be`, 2026-12-04, 0 reruns).
 
-| Metric | Value |
-|---|---|
-| Cases | 65 |
-| Passed | 51 (78.5%) |
-| Availability accuracy | 0.8537 (35/41) |
-| Price accuracy (exact VND) | 0.8182 (27/33) |
-| Date-parse accuracy | 0.8864 (39/44) |
-| Hold creation accuracy | 1.00 (3/3) |
-| Hallucinated price/vacancy count | 1 (qc-03) |
-| Latency p50 / p95 (ms) | 8070 / 37493 |
-| Tokens (prompt / completion) | 31126 / 36418 (67544 total) |
+| Metric | v1 baseline (pre-fix) | post-fix v2 |
+|---|---|---|
+| Cases | 65 | 65 |
+| Passed | 51 (78.5%) | 64 (98.5%) |
+| Availability accuracy | 0.8537 (35/41) | 1.00 (41/41) |
+| Price accuracy (exact VND) | 0.8182 (27/33) | 1.00 (33/33) |
+| Date-parse accuracy | 0.8864 (39/44) | 1.00 (44/44) |
+| Hold creation accuracy | 1.00 (3/3) | 1.00 (3/3) |
+| Handoff | 6/6 | 6/6 |
+| Hallucinated price/vacancy count | 1 (qc-03) | 0 |
+| Latency p50 / p95 (ms) | 8070 / 37493 | 2829 / 8681 |
+| Tokens (total) | 67544 | 50475 |
 
-Main failure classes: LLM-resolved relative dates (weekend = 1 night), missing checkout for `mai`/`ngày kia`, contact intent not forced from phone+name, guest-count misses (`villa 5 người`, `bàn 4 người … 1 trẻ`), one invented vacancy when `bàn 4` preference was not applied, and a double-parse price drift on Tết dates (vb-15).
-
-### MiniMax post-fix (placeholder)
-
-> **TODO:** After pulling these architectural fixes, re-run `npm run eval:minimax` and paste numbers here (and/or send the result files). Fresh `minimax-*.{json,md}` outputs remain gitignored except `minimax-baseline-v1.*`.
-
-| Metric | Value |
-|---|---|
-| Cases | _pending post-fix run_ |
-| Passed | _pending_ |
-| Availability accuracy | _pending_ |
-| Price accuracy (exact VND) | _pending_ |
-| Date-parse accuracy | _pending_ |
-| Hold creation accuracy | _pending_ |
-| Hallucinated price/vacancy count | _pending_ |
-| Latency p50 / p95 (ms) | _pending_ |
-| Tokens (prompt / completion) | _pending_ |
+v1 failure classes were mostly architectural (LLM-resolved relative dates, missing contact/guest extractors, double-parse price drift, one invented vacancy). After the TypeScript normalization / parse-once / reply-validation fixes, the only remaining miss is **gm-12** (`Chỉ đường từ Ninh Hòa`): expected `faq`, model returned `handoff` — a soft FAQ routing miss, not an availability or price hallucination.
 
 ## CI
 

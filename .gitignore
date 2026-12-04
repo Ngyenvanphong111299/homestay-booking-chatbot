@@ -56,3 +56,5 @@ evals/results/minimax-*.json
 evals/results/minimax-*.md
 !evals/results/minimax-baseline-v1.json
 !evals/results/minimax-baseline-v1.md
+!evals/results/minimax-postfix-v2.json
+!evals/results/minimax-postfix-v2.md
